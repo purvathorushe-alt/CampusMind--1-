@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Research Paper Analysis')}"></head>
+<body>
+<nav th:replace="~{fragments :: appNav('papers')}"></nav>
+<main class="wrap">
+<div th:replace="~{fragments :: messages}"></div>
+<h1>Research Paper Analysis</h1>
+<form class="card drop" th:action="@{/papers/upload}" method="post" enctype="multipart/form-data" data-loading="Reading and analysing your paper">
+  <label>Choose a research paper (PDF, up to 20 MB)
+    <input type="file" name="file" id="file" accept="application/pdf,.pdf" required>
+  </label>
+  <p id="filename" aria-live="polite">No file selected.</p>
+  <button class="btn">Analyse paper</button>
+  <p><small>The PDF needs selectable text. Scanned pages cannot be read.</small></p>
+</form>
+<h2>Your papers</h2>
+<p th:if="${papers.isEmpty()}">No papers yet. Upload your first PDF above.</p>
+<a th:each="p : ${papers}" class="card item" th:href="@{/papers/{id}(id=${p.id})}">
+  <strong th:text="${p.fileName}"></strong>
+  <span th:text="${p.pageCount > 0 ? p.pageCount + ' pages, ' : ''} + ${#temporals.format(p.uploadedAt, 'dd MMM yyyy, HH:mm')}"></span>
+</a>
+</main>
+<footer th:replace="~{fragments :: footer}"></footer>
+<script th:src="@{/js/app.js}"></script>
+</body>
+</html>

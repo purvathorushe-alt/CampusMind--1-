@@ -1,0 +1,85 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments :: head('Research History')}"></head>
+
+<body>
+
+<nav th:replace="~{fragments :: appNav('history')}"></nav>
+
+<main class="wrap">
+
+    <div th:replace="~{fragments :: messages}"></div>
+
+    <h1>Research History</h1>
+
+    <h2>Questions and answers</h2>
+
+    <p th:if="${entries.isEmpty()}">
+        No questions yet. Start in the Research Assistant.
+    </p>
+
+    <details th:each="e, stat : ${entries}" class="card">
+
+        <summary>
+            <strong th:text="${e.question}"></strong>
+
+            <span th:text="${#temporals.format(e.createdAt, 'dd MMM yyyy, HH:mm')}"></span>
+        </summary>
+
+        <div class="prose" th:utext="${answerHtml[stat.index]}"></div>
+
+        <div class="row">
+
+            <a class="btn ghost"
+               th:href="@{/research(c=${e.conversationId})}">
+                Open session
+            </a>
+
+            <form th:action="@{/history/questions/{id}/delete(id=${e.id})}"
+                  method="post"
+                  data-confirm="Delete this question and answer?">
+
+                <button class="btn danger" type="submit">
+                    Delete
+                </button>
+
+            </form>
+
+        </div>
+
+    </details>
+
+    <h2>Paper analyses</h2>
+
+    <p th:if="${papers.isEmpty()}">
+        No papers analysed yet.
+    </p>
+
+    <div th:each="p : ${papers}" class="card row">
+
+        <a th:href="@{/papers/{id}(id=${p.id})}"
+           th:text="${p.fileName}">
+        </a>
+
+        <form th:action="@{/papers/{id}/delete(id=${p.id})}"
+              method="post"
+              data-confirm="Delete this analysis permanently?">
+
+            <button class="btn danger" type="submit">
+                Delete
+            </button>
+
+        </form>
+
+    </div>
+
+</main>
+
+<footer th:replace="~{fragments :: footer}"></footer>
+
+<script th:src="@{/js/app.js}"></script>
+
+</body>
+</html>

@@ -1,0 +1,99 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments :: head('Research Assistant')}"></head>
+
+<body>
+
+<nav th:replace="~{fragments :: appNav('research')}"></nav>
+
+<main class="wrap">
+
+    <div th:replace="~{fragments :: messages}"></div>
+
+    <div class="row">
+        <h1>Research Assistant</h1>
+
+        <a class="btn ghost"
+           th:if="${!thread.isEmpty()}"
+           th:href="@{/research}">
+            New session
+        </a>
+    </div>
+
+    <p class="lead" th:if="${thread.isEmpty()}">
+        Ask about a concept, request a topic summary or look for research ideas.
+        Follow-up questions keep the context.
+    </p>
+
+    <article th:each="e, stat : ${thread}" class="card turn">
+
+        <h2 class="question" th:text="${e.question}"></h2>
+
+        <div class="prose"
+             th:utext="${threadHtml[stat.index]}">
+        </div>
+
+        <form th:action="@{/memory/from-answer/{id}(id=${e.id})}"
+              method="post">
+
+            <button class="btn ghost" type="submit">
+                Save as note
+            </button>
+
+        </form>
+
+    </article>
+
+    <form class="card"
+          th:action="@{/research/ask}"
+          method="post"
+          data-loading="Writing your answer">
+
+        <input type="hidden"
+               name="conversationId"
+               th:value="${conversationId}">
+
+        <label>Type of help
+
+            <select name="mode">
+                <option value="explain">Explain or answer</option>
+                <option value="summary">Summarise a research topic</option>
+                <option value="ideas">Suggest research ideas</option>
+            </select>
+
+        </label>
+
+        <label>
+
+            <span th:text="${thread.isEmpty()} ?
+                'Your question' : 'Your follow-up question'">
+            </span>
+
+            <textarea name="question"
+                      rows="4"
+                      required
+                      minlength="3"
+                      maxlength="2000"
+                      th:text="${draft}">
+            </textarea>
+
+        </label>
+
+        <button class="btn" type="submit">
+            Ask CampusMind
+        </button>
+
+    </form>
+
+</main>
+
+<footer th:replace="~{fragments :: footer}"></footer>
+
+<script th:src="@{/js/app.js}"></script>
+
+</body>
+</html>
+
+

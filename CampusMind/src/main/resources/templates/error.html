@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Something went wrong')}"></head>
+<body>
+<main class="auth"><div class="card">
+  <h1>Something went wrong</h1>
+  <p th:text="${message != null and !#strings.isEmpty(message) and message != 'No message available'} ? ${message} : (${status == 404} ? 'That page or record was not found.' : 'The request could not be completed. If you uploaded a file, check that it is under 20 MB. Otherwise go back and try again.')"></p>
+  <a class="btn" th:href="@{/dashboard}">Go to dashboard</a>
+</div></main>
+</body>
+</html>

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="head(title)">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title th:text="${title} + ' | CampusMind'">CampusMind</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+  <link rel="stylesheet" th:href="@{/css/style.css}">
+  <link rel="icon" th:href="@{/images/logo.svg}">
+</head>
+<body>
+<nav th:fragment="appNav(active)" class="nav">
+  <a class="brand" th:href="@{/dashboard}"><img th:src="@{/images/logo.svg}" alt="">CampusMind</a>
+  <div class="links">
+    <a th:href="@{/dashboard}" th:classappend="${active == 'home'} ? 'on'">Dashboard</a>
+    <a th:href="@{/research}" th:classappend="${active == 'research'} ? 'on'">Research Assistant</a>
+    <a th:href="@{/papers}" th:classappend="${active == 'papers'} ? 'on'">Paper Analysis</a>
+    <a th:href="@{/memory}" th:classappend="${active == 'memory'} ? 'on'">Academic Memory</a>
+    <a th:href="@{/history}" th:classappend="${active == 'history'} ? 'on'">History</a>
+    <form th:action="@{/logout}" method="post"><button class="btn ghost">Logout</button></form>
+  </div>
+</nav>
+<div th:fragment="messages">
+  <p th:if="${success}" th:text="${success}" class="alert ok" role="status"></p>
+  <p th:if="${error}" th:text="${error}" class="alert bad" role="alert"></p>
+</div>
+<footer th:fragment="footer" class="footer">CampusMind, an AI-powered academic research assistant. AI answers can be wrong, so check them against trusted sources.</footer>
+</body>
+</html>

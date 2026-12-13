@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('AI-Powered Academic Research Assistant')}"></head>
+<body>
+<nav class="nav">
+  <a class="brand" th:href="@{/}"><img th:src="@{/images/logo.svg}" alt="">CampusMind</a>
+  <div class="links">
+    <a href="#home">Home</a><a href="#about">About</a><a href="#features">Features</a>
+    <a th:href="@{/auth/login}">Login</a><a class="btn" th:href="@{/auth/register}">Register</a>
+  </div>
+</nav>
+<header id="home" class="hero wrap">
+  <div>
+    <h1>Read papers and research topics with more confidence</h1>
+    <p class="lead">CampusMind explains difficult concepts, breaks down research papers and keeps your notes in one private place.</p>
+    <p><a class="btn" th:href="@{/auth/register}">Create a free account</a> <a class="btn ghost" th:href="@{/auth/login}">Log in</a></p>
+  </div>
+  <figure class="sheet" aria-label="Illustration of a paper analysis">
+    <figcaption>Example of a paper breakdown</figcaption>
+    <h3>Research problem</h3><p><mark>Crop disease is often spotted too late</mark> for small farms to respond.</p>
+    <h3>Methodology</h3><p>A compact image classifier, tested on leaf photos taken with phones.</p>
+    <h3>Limitations</h3><p><mark>Only two crops were studied</mark>, so wider accuracy is unknown.</p>
+  </figure>
+</header>
+<section id="about" class="band"><div class="wrap">
+  <h2>About CampusMind</h2>
+  <p class="lead">Built for college students who are starting out in research. Ask a question, follow up until it makes sense, then save what matters for your assignment or project.</p>
+</div></section>
+<section id="features" class="wrap">
+  <h2>Features</h2>
+  <div class="grid">
+    <article class="card"><h3>Research Assistant</h3><p>Ask questions, request topic summaries, explore project ideas and follow up.</p></article>
+    <article class="card"><h3>Paper Analysis</h3><p>Upload a PDF to see its problem, objectives, method, findings and limitations.</p></article>
+    <article class="card"><h3>Academic Memory</h3><p>Save useful answers and notes, group them by topic and search them later.</p></article>
+    <article class="card"><h3>Research History</h3><p>Reopen or delete earlier questions and analyses. Only you can see them.</p></article>
+  </div>
+</section>
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>

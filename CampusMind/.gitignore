@@ -1,0 +1,13 @@
+
+target/
+.idea/
+*.iml
+.vscode/
+*.log
+*-error.txt
+.env
+.env.*
+!.env.example
+*.class
+.DS_Store
+/database/*.sql

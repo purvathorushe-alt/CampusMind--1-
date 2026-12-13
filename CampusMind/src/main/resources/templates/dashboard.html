@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Dashboard')}"></head>
+<body>
+<nav th:replace="~{fragments :: appNav('home')}"></nav>
+<main class="wrap">
+<div th:replace="~{fragments :: messages}"></div>
+<h1>Welcome, <span th:text="${name}"></span></h1>
+<p class="lead">What would you like to work on?</p>
+<div class="grid">
+  <a class="card" th:href="@{/research}"><h2>Research Assistant</h2><p>Ask a question or explore a topic.</p><b th:text="${questionCount} + ' questions asked'"></b></a>
+  <a class="card" th:href="@{/papers}"><h2>Research Paper Analysis</h2><p>Upload a PDF and get a structured breakdown.</p><b th:text="${paperCount} + ' papers analysed'"></b></a>
+  <a class="card" th:href="@{/memory}"><h2>Academic Memory</h2><p>Search your saved notes and past sessions.</p><b th:text="${noteCount} + ' notes saved'"></b></a>
+  <a class="card" th:href="@{/history}"><h2>Research History</h2><p>Reopen or delete earlier work.</p><b>View history</b></a>
+</div>
+<form th:action="@{/logout}" method="post"><button class="btn ghost">Logout</button></form>
+</main>
+<footer th:replace="~{fragments :: footer}"></footer>
+<script th:src="@{/js/app.js}"></script>
+</body>
+</html>
